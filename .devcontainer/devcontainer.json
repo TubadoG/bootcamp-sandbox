@@ -12,10 +12,6 @@
 
   "postCreateCommand": "npm install -g @anthropic-ai/claude-code && bash .devcontainer/setup.sh",
 
-  "remoteEnv": {
-    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}"
-  },
-
   "customizations": {
     "vscode": {
       "extensions": [
