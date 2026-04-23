@@ -4,27 +4,34 @@
 
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    },
     "ghcr.io/devcontainers/features/common-utils:2": {
       "installZsh": true,
       "configureZshAsDefaultShell": true
     }
   },
 
-  "postCreateCommand": "npm install -g @anthropic-ai/claude-code && bash .devcontainer/setup.sh",
+  "postCreateCommand": "npm install -g @anthropic-ai/claude-code && pip install anthropic && bash .devcontainer/setup.sh",
 
   "customizations": {
     "vscode": {
       "extensions": [
         "anthropic.claude-code",
+        "ritwickdey.LiveServer",
+        "ms-python.python",
         "ms-vscode.vscode-json"
       ],
       "settings": {
-        "terminal.integrated.defaultProfile.linux": "zsh"
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "liveServer.settings.port": 5500,
+        "liveServer.settings.donotShowInfoMsg": true
       }
     }
   },
 
-  "forwardPorts": [],
+  "forwardPorts": [5500],
 
   "remoteUser": "node"
 }
